@@ -1,6 +1,8 @@
 # FTC OPR & Advancement Dashboard
 
-A Flask-based scouting application for the **FIRST Tech Challenge (FTC)** by team 16008. This tool fetches real-time match data from the official FIRST API to calculate **Offensive Power Ratings (OPR)**, track **Advancement Points**, and manage **Scouting Notes**.
+> **Proudly developed by [FTC Team 16008](https://www.ftc16008.org)** 🚀
+
+A Flask-based scouting application for the **FIRST Tech Challenge (FTC)**. This tool fetches real-time match data from the official FIRST API to calculate **Offensive Power Ratings (OPR)**, track **Advancement Points**, and manage **Scouting Notes**.
 
 ## 🚀 Features
 
@@ -84,8 +86,13 @@ Text
 │   ├── event.html
 │   └── advancement.html
 └── .gitignore          # Git configuration
+🤖 About Team 16008
+This project is maintained by FTC Team 16008. We are dedicated to creating open-source tools to help the FIRST community analyze data and strategize effectively.
+
+🌐 Visit our website: www.ftc16008.org
+
 🐞 Troubleshooting
-OPR values are 0 or empty: OPR requires a system of linear equations to be solvable. If the event hasnt started or very few matches have been played, the math may not converge yet.
+OPR values are 0 or empty: OPR requires a system of linear equations to be solvable. If the event hasn't started or very few matches have been played, the math may not converge yet.
 "No stats data found": Ensure the Event Code is correct and the event is valid for the SEASON_YEAR defined in config.py.
 401 Unauthorized: Double-check your username and API key in config.py.
 📜 License
