@@ -1,0 +1,96 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FTC Scouting: {{ event }}</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- DataTables CSS -->
+    <link href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+
+    <style>
+        body { background-color: #f8f9fa; padding: 20px; }
+        .opr-high { color: green; font-weight: bold; }
+        .note-cell { min-width: 200px; }
+        textarea { width: 100%; font-size: 0.9em; resize: vertical; }
+    </style>
+</head>
+<body>
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>FTC Scouting: {{ event }}</h1>
+        <a href="/refresh" class="btn btn-warning">🔄 Refresh API Data</a>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table id="statsTable" class="table table-striped table-hover table-bordered">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Team #</th>
+                            <th>Name</th>
+                            <th>OPR</th>
+                            <th>Auto Pts</th>
+                            <th>Tele Pts</th>
+                            <th>Auto Cnt</th>
+                            <th>Tele Cnt</th>
+                            <th>Ascent</th>
+                            <th>RP (M/G/P)</th>
+                            <th class="note-cell">Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for t in teams %}
+                        <tr>
+                            <td><strong>{{ t.team_num }}</strong></td>
+                            <td>{{ t.name }}</td>
+                            <td class="opr-high">{{ t.opr }}</td>
+                            <td>{{ t.auto_opr }}</td>
+                            <td>{{ t.tele_opr }}</td>
+                            <td>{{ t.auto_cnt }}</td>
+                            <td>{{ t.tele_cnt }}</td>
+                            <td>{{ t.ascent }}</td>
+                            <td>
+                                <small>{{ t.rp_move }} / {{ t.rp_goal }} / {{ t.rp_patt }}</small>
+                            </td>
+                            <td>
+                                <form action="/update_note" method="POST" class="d-flex">
+                                    <input type="hidden" name="team_num" value="{{ t.team_num }}">
+                                    <input type="text" class="form-control form-control-sm me-2" 
+                                           name="note_text" value="{{ t.note }}" placeholder="Add note...">
+                                    <button type="submit" class="btn btn-sm btn-primary">Save</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- jQuery and DataTables JS -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        $('#statsTable').DataTable({
+            "order": [[ 2, "desc" ]], // Default sort by OPR (Column index 2) descending
+            "pageLength": 50,
+            "columnDefs": [
+                { "searchable": false, "targets": [3, 4, 5, 6, 7, 8] } // Optional: limit search to name/notes
+            ]
+        });
+    });
+</script>
+
+</body>
+</html>

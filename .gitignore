@@ -1,0 +1,28 @@
+# --- Application Data ---
+# Ignores the folder where your app saves JSON files and config file
+data/
+config.py
+
+# --- Python & Flask Standard ---
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual Environments
+venv/
+env/
+.venv/
+
+# --- Environment Variables ---
+# It is best practice to move your API keys here and ignore this file
+.env
+
+# --- OS Specific ---
+.DS_Store
+Thumbs.db
+
+# --- IDE Settings (Optional) ---
+.vscode/
+.idea/

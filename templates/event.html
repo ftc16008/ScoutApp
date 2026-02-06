@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ event }} - Stats</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+
+    <style>
+        body { background-color: #f8f9fa; padding: 20px; }
+        .opr-high { color: #198754; font-weight: bold; }
+        th[data-bs-toggle="tooltip"] { cursor: help; text-decoration: underline dotted; }
+    </style>
+</head>
+<body>
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <a href="/" class="btn btn-outline-secondary btn-sm mb-2">&larr; Change Event</a>
+            <h1>Event: {{ event }}</h1>
+        </div>
+        <div>
+            <!-- TAB NAVIGATION BUTTON -->
+            <a href="{{ url_for('view_advancement', event_id=event) }}" class="btn btn-success me-2">🏆 Advancement Points</a>
+            
+            <a href="{{ url_for('refresh_data', event_id=event) }}" class="btn btn-warning me-2">🔄 Refresh Data</a>
+            <a href="/logout" class="btn btn-outline-danger">Log Out</a>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table id="statsTable" class="table table-hover table-bordered align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th data-bs-toggle="tooltip" title="Official Rank">Rank</th>
+                            <th data-bs-toggle="tooltip" title="Ranking Points">RP</th>
+                            <th>#</th>
+                            <th>Team Name</th>
+                            <th data-bs-toggle="tooltip" title="Offensive Power Rating">OPR</th>
+                            <th data-bs-toggle="tooltip" title="Autonomous OPR">Auto</th>
+                            
+                            <!-- NEW COLUMN -->
+                            <th data-bs-toggle="tooltip" title="Auto Pattern Points">Auto Pat</th>
+                            
+                            <th data-bs-toggle="tooltip" title="TeleOp OPR">Tele</th>
+                            
+                            <!-- NEW COLUMN -->
+                            <th data-bs-toggle="tooltip" title="TeleOp Pattern Points">Tele Pat</th>
+                            
+                            <th data-bs-toggle="tooltip" title="Est. Auto Elements">Auto#</th>
+                            <th data-bs-toggle="tooltip" title="Est. Tele Elements">Tele#</th>
+                            <th data-bs-toggle="tooltip" title="Ascent/Park Points">Ascent</th>
+                            <th data-bs-toggle="tooltip" title="Est RP Contribution">Est. RPs</th>
+                            <th style="width: 200px;">Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for t in teams %}
+                        <tr>
+                            <td>
+                                {% if t.rank > 0 %}<span class="badge bg-secondary">{{ t.rank }}</span>
+                                {% else %}-{% endif %}
+                            </td>
+                            <td><strong>{{ t.official_rp }}</strong></td>
+                            <td><strong>{{ t.team_num }}</strong></td>
+                            <td>{{ t.name }}</td>
+                            <td class="opr-high">{{ t.opr }}</td>
+                            <td>{{ t.auto_opr }}</td>
+                            
+                            <!-- NEW DATA POINT -->
+                            <td>{{ t.auto_pat }}</td>
+                            
+                            <td>{{ t.tele_opr }}</td>
+                            
+                            <!-- NEW DATA POINT -->
+                            <td>{{ t.tele_pat }}</td>
+                            
+                            <td>{{ t.auto_cnt }}</td>
+                            <td>{{ t.tele_cnt }}</td>
+                            <td>{{ t.ascent }}</td>
+                            <td><small class="text-muted">{{ t.rp_move }}/{{ t.rp_goal }}/{{ t.rp_patt }}</small></td>
+                            <td>
+                                <form action="{{ url_for('update_note', event_id=event) }}" method="POST" class="d-flex">
+                                    <input type="hidden" name="team_num" value="{{ t.team_num }}">
+                                    <input type="text" class="form-control form-control-sm me-1" 
+                                           name="note_text" value="{{ t.note }}" placeholder="Note...">
+                                    <button type="submit" class="btn btn-sm btn-primary">💾</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="14" class="text-center text-danger p-4">No Data Found</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $('#statsTable').DataTable({
+            "order": [[ 4, "desc" ]], // Sort by OPR
+            "pageLength": 100
+        });
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        })
+    });
+</script>
+</body>
+</html>
